@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { projects } from "./data";
 import KemyAssistant from "./components/KemyAssistant";
 import { fetchRepositories } from "./services/githubApi";
-import type { GitHubRepository, ProjectCategory } from "./types";
+import { fetchPortfolioProjects, fetchWorkExperiences } from "./services/portfolioApi";
+import type { GitHubRepository, ProjectCategory, Project, WorkExperience } from "./types";
 
 type Theme = "dark" | "light";
 type Filter = "all" | ProjectCategory;
@@ -14,6 +15,10 @@ const categoryLabels: Record<Filter, string> = {
   consulting: "Consulting SI",
 };
 
+function normalizeProjectTitle(title: string): string {
+  return title.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("fr").replace(/[^a-z0-9]/g, "");
+}
+
 function App() {
   const [theme, setTheme] = useState<Theme>(() =>
     localStorage.getItem("portfolio-theme") === "light" ? "light" : "dark",
@@ -21,6 +26,10 @@ function App() {
   const [filter, setFilter] = useState<Filter>("all");
   const [repositories, setRepositories] = useState<GitHubRepository[]>([]);
   const [githubState, setGithubState] = useState<"idle" | "loading" | "error">("idle");
+  const [portfolioProjects, setPortfolioProjects] = useState<Project[]>([]);
+  const [projectsState, setProjectsState] = useState<"loading" | "ready" | "error">("loading");
+  const [experiences, setExperiences] = useState<WorkExperience[]>([]);
+  const [experiencesState, setExperiencesState] = useState<"loading" | "ready" | "error">("loading");
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -44,9 +53,44 @@ function App() {
     return () => controller.abort();
   }, []);
 
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchPortfolioProjects(controller.signal)
+      .then((items) => {
+        setPortfolioProjects(items);
+        setProjectsState("ready");
+      })
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+        console.error("Unable to load portfolio projects", error);
+        setProjectsState("error");
+      });
+
+    fetchWorkExperiences(controller.signal)
+      .then((items) => {
+        setExperiences(items);
+        setExperiencesState("ready");
+      })
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+        console.error("Unable to load work experiences", error);
+        setExperiencesState("error");
+      });
+
+    return () => controller.abort();
+  }, []);
+
+  const allProjects = useMemo(() => {
+    const uniqueProjects = new Map<string, Project>();
+    for (const project of [...projects, ...portfolioProjects]) {
+      uniqueProjects.set(normalizeProjectTitle(project.title), project);
+    }
+    return [...uniqueProjects.values()];
+  }, [portfolioProjects]);
+
   const visibleProjects = useMemo(
-    () => projects.filter((project) => filter === "all" || project.category === filter),
-    [filter],
+    () => allProjects.filter((project) => filter === "all" || project.category === filter),
+    [allProjects, filter],
   );
 
   return (
@@ -66,6 +110,7 @@ function App() {
         </button>
         <nav className={menuOpen ? "site-nav is-open" : "site-nav"}>
           <a href="#parcours" onClick={() => setMenuOpen(false)}>Parcours</a>
+          <a href="#experiences" onClick={() => setMenuOpen(false)}>Expérience</a>
           <a href="#realisations" onClick={() => setMenuOpen(false)}>Réalisations</a>
           <a href="#opensource" onClick={() => setMenuOpen(false)}>Open Source</a>
           <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
@@ -109,6 +154,24 @@ function App() {
           <p>Après des missions pour la LNB et la GIZ, j’ai exercé comme <strong>Responsable SI chez GDB & ASSOCIÉS jusqu’en août 2026</strong>, en pilotant notamment AXI’HOM et des projets de digitalisation.</p>
         </section>
 
+        <section className="section" id="experiences">
+          <p className="eyebrow">Expérience professionnelle</p>
+          <h2>Expériences récentes</h2>
+          {experiencesState === "loading" && <p>Chargement des expériences...</p>}
+          {experiencesState === "error" && <p className="error">Les expériences sont momentanément indisponibles.</p>}
+          <div className="experience-grid">
+            {experiences.map((experience) => (
+              <article className="experience-card" key={`${experience.entreprise}-${experience.poste}`}>
+                <p className="card-kicker">{experience.periode} · {experience.type_contrat}</p>
+                <h3>{experience.poste}</h3>
+                <p><strong>{experience.entreprise}</strong> · {experience.lieu}</p>
+                <p>{experience.description}</p>
+                <div className="tags">{experience.stack.map((item) => <span key={item}>{item}</span>)}</div>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section className="section" id="realisations">
           <p className="eyebrow">Portfolio de réalisations</p>
           <h2>Projets Data, IA & transformation numérique</h2>
@@ -119,11 +182,13 @@ function App() {
               </button>
             ))}
           </div>
+          {projectsState === "loading" && <p>Chargement des projets...</p>}
+          {projectsState === "error" && <p className="error">Les projets enregistrés dans le portfolio ne sont momentanément pas disponibles.</p>}
           <div className="project-grid">
             {visibleProjects.map((project) => (
-              <article className="project-card" key={project.title}>
-                <img src={project.image} alt="" />
-                <div><p className="card-kicker">{categoryLabels[project.category]}</p><h3>{project.title}</h3><p>{project.description}</p><div className="tags">{project.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div></div>
+              <article className="project-card" key={project.id ?? project.title}>
+                {project.image ? <img src={project.image} alt="" /> : <div className="project-placeholder" aria-hidden="true">{project.title.slice(0, 2)}</div>}
+                <div><p className="card-kicker">{categoryLabels[project.category]}</p><h3>{project.title}</h3>{project.role && <p className="project-meta">{project.role}{project.organization ? ` · ${project.organization}` : ""}</p>}<p>{project.description}</p><div className="tags">{project.technologies.map((technology) => <span key={technology}>{technology}</span>)}{project.status && <span>{project.status}</span>}</div></div>
               </article>
             ))}
           </div>

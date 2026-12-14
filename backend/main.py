@@ -39,7 +39,8 @@ app.add_middleware(
         "https://paco-clod.github.io",
         "http://127.0.0.1:5500",
         "http://localhost:3000",
-        "http://localhost:5500"
+        "http://localhost:5500",
+        "http://localhost:5173"
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -115,6 +116,17 @@ async def get_projets_clients():
         return {"status": "success", "data": projets}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.get("/api/v1/experiences")
+async def get_experiences():
+    """Récupère les expériences professionnelles depuis MongoDB Atlas."""
+    try:
+        experiences = list(db.experiences.find({}, {"_id": 0}))
+        return {"status": "success", "data": experiences}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail="Erreur lors de la récupération des expériences")
+
 
 @app.get("/api/v1/interventions")
 async def get_interventions():

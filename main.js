@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initTheme();
     initMobileMenu();
     initProjectFilters();
+    initPortfolioData();
     initGithubProjects();
     initContactForm();
     initKemyAssistant();
@@ -65,8 +66,7 @@ function updateThemeButton(button) {
 
 function initProjectFilters() {
     const buttons = document.querySelectorAll("[data-filter]");
-    const projects = document.querySelectorAll(".project-item");
-    if (!buttons.length || !projects.length) return;
+    if (!buttons.length) return;
 
     buttons.forEach((button) => {
         button.addEventListener("click", () => {
@@ -75,11 +75,140 @@ function initProjectFilters() {
                 item.classList.toggle("active", item === button);
                 item.setAttribute("aria-pressed", String(item === button));
             });
-            projects.forEach((project) => {
+            document.querySelectorAll(".project-item").forEach((project) => {
                 project.hidden = filter !== "all" && !project.classList.contains(filter);
             });
         });
     });
+}
+
+async function initPortfolioData() {
+    const projectContainer = document.getElementById("projects-container");
+    const experienceContainer = document.getElementById("dynamic-experiences");
+
+    if (projectContainer) {
+        const status = document.getElementById("projects-api-status");
+        try {
+            const projects = await fetchPortfolioCollection("/api/v1/projets-clients");
+            projects.forEach((project) => {
+                if (!project.id_projet || projectContainer.querySelector(`[data-project-id="${CSS.escape(project.id_projet)}"]`)) return;
+                projectContainer.appendChild(createPortfolioProject(project));
+            });
+        } catch (error) {
+            console.error("Erreur lors du chargement des projets MongoDB.", error);
+            if (status) status.textContent = "Les projets complémentaires sont momentanément indisponibles.";
+            if (status) status.classList.add("error");
+        }
+    }
+
+    if (experienceContainer) {
+        try {
+            const experiences = await fetchPortfolioCollection("/api/v1/experiences");
+            if (experiences.length) {
+                experienceContainer.appendChild(createExperienceSection(experiences));
+            }
+        } catch (error) {
+            console.error("Erreur lors du chargement des expériences MongoDB.", error);
+            experienceContainer.textContent = "Les expériences récentes sont momentanément indisponibles.";
+            experienceContainer.classList.add("api-status", "error");
+        }
+    }
+}
+
+async function fetchPortfolioCollection(path) {
+    const response = await fetch(`${API_BASE_URL}${path}`);
+    if (!response.ok) throw new Error(`Portfolio API: ${response.status}`);
+
+    const body = await response.json();
+    if (!body || !Array.isArray(body.data)) {
+        throw new Error(`Réponse invalide pour ${path}`);
+    }
+    return body.data;
+}
+
+function createPortfolioProject(project) {
+    const category = String(project.categorie || "").toLocaleLowerCase("fr");
+    const categoryClass = category.includes("data") || category.includes("ia")
+        ? "data-ia"
+        : category.includes("web") || category.includes("mobile")
+            ? "web-mobile"
+            : "si-consulting";
+    const article = document.createElement("article");
+    article.className = `card project-item ${categoryClass}`;
+    if (typeof project.id_projet === "string") article.dataset.projectId = project.id_projet;
+
+    const visual = document.createElement("div");
+    visual.className = "project-visual project-visual-api";
+    const icon = document.createElement("i");
+    icon.className = categoryClass === "data-ia" ? "fas fa-brain" : "fas fa-lock";
+    icon.setAttribute("aria-hidden", "true");
+    const visualLabel = document.createElement("span");
+    visualLabel.textContent = project.role || project.organisation || "Projet";
+    visual.append(icon, visualLabel);
+
+    const badge = document.createElement("span");
+    badge.className = "badge-tech";
+    badge.textContent = project.categorie || "Projet";
+
+    const title = document.createElement("h2");
+    title.textContent = project.titre || "Projet";
+
+    const description = document.createElement("p");
+    description.textContent = project.description || "";
+
+    article.append(visual, badge, title, description);
+    if (project.organisation) {
+        const organization = document.createElement("p");
+        organization.className = "project-caption";
+        organization.textContent = project.organisation;
+        article.appendChild(organization);
+    }
+    if (project.statut) {
+        const status = document.createElement("span");
+        status.className = "badge-tech";
+        status.textContent = project.statut;
+        article.appendChild(status);
+    }
+
+    return article;
+}
+
+function createExperienceSection(experiences) {
+    const section = document.createElement("section");
+    section.className = "experience-section";
+    const heading = document.createElement("h2");
+    heading.className = "section-title";
+    heading.textContent = "Expérience récente";
+    section.appendChild(heading);
+
+    const grid = document.createElement("div");
+    grid.className = "experience-grid";
+    experiences.forEach((experience) => {
+        const card = document.createElement("article");
+        card.className = "card experience-card";
+
+        const period = document.createElement("p");
+        period.className = "eyebrow";
+        period.textContent = `${experience.periode} · ${experience.type_contrat}`;
+
+        const title = document.createElement("h3");
+        title.textContent = experience.poste;
+
+        const company = document.createElement("p");
+        company.textContent = `${experience.entreprise} · ${experience.lieu}`;
+
+        const description = document.createElement("p");
+        description.textContent = experience.description;
+
+        const stack = document.createElement("p");
+        stack.className = "experience-stack";
+        stack.textContent = Array.isArray(experience.stack) ? experience.stack.join(" · ") : "";
+
+        card.append(period, title, company, description, stack);
+        grid.appendChild(card);
+    });
+    section.appendChild(grid);
+    return section;
 }
 
 async function initGithubProjects() {

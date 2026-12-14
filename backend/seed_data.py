@@ -1,102 +1,91 @@
 import os
+from pathlib import Path
+
 from pymongo import MongoClient
 from dotenv import load_dotenv
 
-load_dotenv()
-MONGO_URI = os.getenv("MONGO_URI")
+load_dotenv(Path(__file__).with_name(".env"))
 
-client = MongoClient(MONGO_URI)
-db = client["portfolio_db"]
-
-# 1. Projets Clients & SI
-projets = [
+# Nouveaux projets privés à ajouter sans écraser les projets existants.
+nouveaux_projets = [
     {
-        "id_projet": "axi-hom",
-        "titre": "AXI'HOM - Orientation du Capital Humain",
-        "role": "Co-Promoteur & Architecte SI",
-        "organisation": "AXI'HOM (Marque aux Trophées Republik RH 2026)",
-        "description": "Plateforme stratégique d'évaluation et d'orientation du capital humain pour accompagner les décideurs dans leurs recrutements et gouvernance.",
-        "categorie": "SI / RH / IA",
-        "liens": ["https://axi-hom.com", "https://axi-hom.ai", "https://axi-hom.net"]
+        "id_projet": "mybakup-ai",
+        "titre": "MyBakup — AI Intake & Smart Matching",
+        "role": "Ingénieur IA & MLOps",
+        "organisation": "Mybakup",
+        "description": "Prototype d'intelligence artificielle en deux étapes pour qualifier les besoins médicaux des voyageurs et optimiser la mise en relation avec les praticiens.",
+        "categorie": "Data & IA",
+        "statut": "Dépôt Privé (Architecture & Démo disponibles)"
     },
     {
-        "id_projet": "giz-eservices",
-        "titre": "Digitalisation des e-Services Publics",
-        "role": "Consultant en Digitalisation",
-        "organisation": "GIZ & Ministères (MJL, MAEP, MTFP, MS)",
-        "description": "Analyse des besoins fonctionnels, dématérialisation des services publics et sécurisation des échanges inter-systèmes (protection des données).",
-        "categorie": "Digitalisation / Secteur Public",
-        "liens": []
-    },
-    {
-        "id_projet": "lnb-rh",
-        "titre": "Digitalisation des Processus RH",
-        "role": "Consultant Digitalisation RH",
-        "organisation": "Loterie Nationale du Bénin S.A (LNB)",
-        "description": "Diagnostic, optimisation et dématérialisation des procédures administratives, gestion des carrières et du personnel.",
-        "categorie": "RH & SI",
-        "liens": []
-    },
-    {
-        "id_projet": "k-polygone",
-        "titre": "Étude de Faisabilité Hôtelière & BI",
-        "role": "Consultant Data Analyst & Visualisation",
-        "organisation": "K-POLYGONE PROPERTIES & GDB & ASSOCIÉS",
-        "description": "Conception d'outils de collecte, analyse de marché à Azowlissè et modélisation d'un tableau de bord dynamique sur Power BI.",
-        "categorie": "Business Intelligence & Data",
-        "liens": []
-    },
-    {
-        "id_projet": "vsoft-web",
-        "titre": "Plateformes Web Institutionnelles & SEO",
-        "role": "Consultant IT & Web",
-        "organisation": "VSOFT CORPORATION / Université de Parakou",
-        "description": "Développement technique et optimisation SEO des plateformes FASEG (fasegup.com), CRECI-UP et Sauver l'Éducation.",
-        "categorie": "Web & SEO",
-        "liens": ["https://fasegup.com", "https://creci-up.org"]
+        "id_projet": "kora-platform",
+        "titre": "Kora Platform — Streaming & Découverte",
+        "role": "Architecte Full-Stack",
+        "organisation": "Projet Produit",
+        "description": "Plateforme mondiale de découverte et de streaming 100 % dédiée aux contenus produits en Afrique.",
+        "categorie": "Dev Web & Mobile",
+        "statut": "Dépôt Privé"
     }
 ]
 
-# 2. Distinctions & Interventions
-interventions = [
+# 2. Expériences professionnelles
+experiences = [
     {
-        "titre": "Attestation de Panéliste / Communicateur",
-        "institution": "ERSUMA - OHADA",
-        "evenement": "Colloque International 'L'IA et l'Afrique : regards croisés'",
-        "periode": "Octobre 2025 - Février 2026",
-        "lieu": "Porto-Novo (Bénin)",
-        "volume_horaire": "16 heures de préparation et d'animation"
-    },
-    {
-        "titre": "2ème Prix - Data Science & IA",
-        "institution": "Club DSI Bénin & EY",
-        "evenement": "DSI Awards Bénin 2024",
-        "periode": "2024",
-        "lieu": "Cotonou (Bénin)",
-        "volume_horaire": "Trophée Plexi"
-    },
-    {
-        "titre": "2ème Prix - Prix Agriculture",
-        "institution": "Club DSI Bénin & EY",
-        "evenement": "DSI Awards Bénin 2024 (Projet AgroClimat)",
-        "periode": "2024",
-        "lieu": "Cotonou (Bénin)",
-        "volume_horaire": "Trophée Plexi"
+        "poste": "Ingénieur IA & MLOps",
+        "entreprise": "Mybakup (Partenariat ESIEE-IT)",
+        "type_contrat": "CDD / Mission Entreprise",
+        "periode": "Octobre 2026 - Aujourd'hui",
+        "lieu": "Cergy-Pontoise, France (Hybride)",
+        "description": "Conception et développement d'un moteur d'analyse de besoins en langage naturel (AI Intake) et de Smart Matching entre voyageurs et professionnels de santé.",
+        "stack": ["Python", "FastAPI", "NLP", "MLOps", "Smart Matching"]
     }
 ]
 
 def run_seeding():
-    print("🧹 Nettoyage des anciennes collections de test...")
-    db.projets_clients.delete_many({})
-    db.interventions.delete_many({})
+    mongo_uri = os.getenv("MONGO_URI")
+    if not mongo_uri:
+        raise RuntimeError("La variable MONGO_URI doit être définie dans backend/.env ou l'environnement.")
 
-    print("📥 Insertion des projets clients...")
-    db.projets_clients.insert_many(projets)
+    client = MongoClient(mongo_uri, serverSelectionTimeoutMS=10000)
+    try:
+        client.admin.command("ping")
+        db = client["portfolio_db"]
 
-    print("📥 Insertion des distinctions et interventions...")
-    db.interventions.insert_many(interventions)
+        for projet in nouveaux_projets:
+            db.projets_clients.update_one(
+                {"id_projet": projet["id_projet"]},
+                {"$set": projet},
+                upsert=True,
+            )
 
-    print("✅ Seeding terminé avec succès dans MongoDB Atlas !")
+        for experience in experiences:
+            db.experiences.update_one(
+                {
+                    "poste": experience["poste"],
+                    "entreprise": experience["entreprise"],
+                },
+                {"$set": experience},
+                upsert=True,
+            )
+
+        project_ids = [projet["id_projet"] for projet in nouveaux_projets]
+        inserted_projects = db.projets_clients.count_documents({"id_projet": {"$in": project_ids}})
+        inserted_experiences = db.experiences.count_documents(
+            {
+                "poste": experiences[0]["poste"],
+                "entreprise": experiences[0]["entreprise"],
+            }
+        )
+        if inserted_projects != len(nouveaux_projets) or inserted_experiences != len(experiences):
+            raise RuntimeError("La vérification des documents ajoutés dans MongoDB a échoué.")
+
+        print(
+            "Seeding vérifié dans MongoDB Atlas : "
+            f"{len(nouveaux_projets)} nouveaux projets et "
+            f"{len(experiences)} expérience(s) synchronisés."
+        )
+    finally:
+        client.close()
 
 if __name__ == "__main__":
     run_seeding()

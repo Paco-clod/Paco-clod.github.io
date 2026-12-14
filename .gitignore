@@ -15,3 +15,5 @@ env/
 .idea/
 frontend/node_modules/
 frontend/dist/
+frontend-v2/node_modules/
+frontend-v2/dist/

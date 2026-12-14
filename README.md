@@ -12,6 +12,7 @@ Le dépôt contient le site actuellement publié et une migration front-end mode
 | --- | --- | --- |
 | Site public multi-pages | Racine (`index.html`, `projets.html`, etc.) | Version publiée et préservée |
 | Nouvelle interface | [`frontend/`](frontend/) | React + TypeScript, validée par CI |
+| Interface v2 | [`frontend-v2/`](frontend-v2/) | React + TypeScript + Tailwind CSS, base de migration |
 | API | [`backend/`](backend/) | FastAPI asynchrone sur Azure App Service |
 | Données | MongoDB Atlas | Base cloud de l’API |
 
@@ -43,6 +44,7 @@ Cette organisation permet de moderniser progressivement le portfolio sans interr
 - thème sombre et clair persistant ;
 - navigation responsive et menu mobile ;
 - catalogue filtrable de projets Data, IA, Web et SI ;
+- projets et expérience professionnelle alimentés par les collections MongoDB `projets_clients` et `experiences` ;
 - AgroClimat, NFL Big Data Bowl Paris, AXI’HOM et Credit Scoring ;
 - AS Capital Investment, APG DEO GRATIAS BUSINESS, FASEG, CRECI-UP et VSOFT ;
 - e-services GIZ et digitalisation RH LNB ;
@@ -64,6 +66,16 @@ npm run dev
 ```
 
 La nouvelle interface est ensuite accessible à l’adresse indiquée par Vite, généralement `http://localhost:5173`.
+
+### Démarrer l'interface v2
+
+```powershell
+cd frontend-v2
+npm install
+npm run dev
+```
+
+Cette base de migration utilise Tailwind CSS, Lucide React et Framer Motion. Les assets partagés sont servis depuis `assets/`.
 
 ### Configuration de l’API
 
