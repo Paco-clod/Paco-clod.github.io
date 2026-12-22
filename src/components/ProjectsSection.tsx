@@ -85,19 +85,19 @@ function ProjectsSection() {
   const visibleProjects = allProjects.filter((project) => activeFilter === "Tous" || project.category === activeFilter);
 
   return (
-    <section className="px-6 py-24 sm:px-8" id="projets">
+    <section className="bg-white px-6 py-24 dark:bg-slate-950 sm:px-8" id="projets">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-cyan-300">Sélection de réalisations</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl">Des projets ancrés dans le réel.</h2>
-            <p className="mt-4 leading-7 text-slate-400">Produits privés et projets publics, avec un objectif commun : créer une valeur mesurable.</p>
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-900 dark:text-blue-400">Sélection de réalisations</p>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">Des projets ancrés dans le réel.</h2>
+            <p className="mt-4 leading-7 text-slate-600 dark:text-slate-400">Produits privés et projets publics, avec un objectif commun : créer une valeur mesurable.</p>
           </div>
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrer les projets">
             {filters.map((filter) => (
               <button
                 aria-pressed={activeFilter === filter}
-                className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${activeFilter === filter ? "border-cyan-300 bg-cyan-300 text-slate-950" : "border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500"}`}
+                className={`rounded-lg border px-4 py-2 text-sm font-semibold transition ${activeFilter === filter ? "border-blue-900 bg-blue-900 text-white dark:border-blue-600 dark:bg-blue-600" : "border-slate-200 bg-white text-slate-700 hover:border-blue-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-500"}`}
                 key={filter}
                 onClick={() => setActiveFilter(filter)}
                 type="button"
@@ -111,37 +111,37 @@ function ProjectsSection() {
         <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {visibleProjects.map((project, index) => (
             <motion.article
-              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/70 transition hover:-translate-y-1 hover:border-cyan-400/30 hover:shadow-xl hover:shadow-cyan-950/10"
+              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-1 hover:border-blue-300 hover:shadow-xl hover:shadow-slate-900/5 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-700 dark:hover:shadow-blue-950/10"
               initial={{ opacity: 0, y: 16 }}
               key={project.id}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.35, delay: (index % 3) * 0.06 }}
             >
-              {project.image && <img alt="" className="h-44 w-full border-b border-slate-800 object-cover" loading="lazy" src={project.image} />}
+              {project.image && <img alt="" className="h-44 w-full border-b border-slate-200 object-cover dark:border-slate-800" loading="lazy" src={project.image} />}
               <div className="flex flex-1 flex-col p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-xs font-semibold text-cyan-200">{project.category}</span>
+                  <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-900 dark:border-blue-400/20 dark:bg-blue-400/10 dark:text-blue-300">{project.category}</span>
                   {project.visibility === "private" ? (
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-300"><LockKeyhole size={13} /> Dépôt Privé</span>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-700 dark:text-amber-300"><LockKeyhole size={13} /> Dépôt Privé</span>
                   ) : (
-                    <a className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-300 hover:text-emerald-200" href={project.githubUrl} rel="noreferrer" target="_blank">
+                    <a className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-800 hover:text-emerald-700 dark:text-emerald-300 dark:hover:text-emerald-200" href={project.githubUrl} rel="noreferrer" target="_blank">
                       Open Source <ArrowUpRight size={13} />
                     </a>
                   )}
                 </div>
-                <h3 className="mt-5 text-xl font-bold text-slate-100">{project.name}</h3>
-                <p className="mt-3 flex-1 leading-7 text-slate-400">{project.description}</p>
-                <p className="mt-4 border-l-2 border-cyan-400/60 pl-3 text-sm leading-6 text-slate-300">{project.impact}</p>
+                <h3 className="mt-5 text-xl font-bold text-slate-900 dark:text-slate-100">{project.name}</h3>
+                <p className="mt-3 flex-1 leading-7 text-slate-600 dark:text-slate-400">{project.description}</p>
+                <p className="mt-4 border-l-2 border-blue-900 pl-3 text-sm leading-6 text-slate-700 dark:border-blue-500 dark:text-slate-300">{project.impact}</p>
                 <div className="mt-5 flex flex-wrap gap-2">
-                  {project.stack.map((technology) => <span className="rounded-md bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-300" key={technology}>{technology}</span>)}
+                  {project.stack.map((technology) => <span className="rounded-md border border-slate-200 bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200" key={technology}>{technology}</span>)}
                 </div>
               </div>
             </motion.article>
           ))}
         </div>
         {githubState === "loading" && <p className="mt-6 text-sm text-slate-500" role="status">Chargement des dépôts publics GitHub…</p>}
-        {githubState === "error" && <p className="mt-6 text-sm text-slate-500" role="status">Les projets sélectionnés restent disponibles ; les dépôts GitHub n’ont pas pu être chargés.</p>}
+        {githubState === "error" && <p className="mt-6 text-sm text-slate-600 dark:text-slate-400" role="status">Les projets sélectionnés restent disponibles ; les dépôts GitHub n’ont pas pu être chargés.</p>}
       </div>
     </section>
   );

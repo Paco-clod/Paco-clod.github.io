@@ -1,12 +1,13 @@
-import type { Award, Experience, Project } from "../types/portfolio";
+import type { Award, Certification, Education, Experience, Project } from "../types/portfolio";
 
 export const experiences: Experience[] = [
   {
     id: "mybakup",
+    type: "professional",
     role: "Ingénieur IA & MLOps",
     company: "Mybakup · Partenariat ESIEE-IT",
     contract: "CDD / Mission entreprise",
-    period: "Octobre 2026 — Aujourd’hui",
+    period: "Oct. 2026 — Aujourd’hui",
     location: "Cergy-Pontoise, France · Hybride",
     description:
       "Conception d’un moteur d’analyse de besoins médicaux en langage naturel (AI Intake) et d’un système de Smart Matching entre voyageurs et professionnels de santé.",
@@ -14,27 +15,97 @@ export const experiences: Experience[] = [
     current: true,
   },
   {
-    id: "gdb-si",
-    role: "Responsable Système d’Information",
-    company: "GDB & Associés",
-    contract: "CDD",
-    period: "Septembre 2025 — Août 2026",
+    id: "waouh-giz",
+    type: "professional",
+    role: "Consultant en digitalisation des e-services",
+    company: "WAOUH MONDE SARL · Mission GIZ (Coopération allemande)",
+    contract: "Mission · 5 mois",
+    period: "Oct. 2025 — Fév. 2026",
     location: "Cotonou, Bénin",
     description:
-      "Pilotage de la stratégie SI, administration des infrastructures et conduite de projets de transformation, dont la plateforme RH AXI’HOM.",
-    stack: ["Gouvernance SI", "Gestion de projet IT", "Infrastructure", "AXI’HOM"],
+      "Analyse des besoins et processus de quatre ministères, cadrage de la dématérialisation des services publics, sécurisation des accès et échanges, et formation des agents publics.",
+    stack: ["Analyse des processus", "E-services", "Sécurité", "Formation"],
   },
   {
-    id: "consultant-giz-lnb",
-    role: "Consultant Digitalisation & Data Analyst",
-    company: "GIZ · LNB · K-POLYGONE",
-    contract: "Missions de conseil",
-    period: "2023 — 2025",
+    id: "gdb-si",
+    type: "professional",
+    role: "Responsable Système d’Information",
+    company: "GDB & Associés",
+    contract: "CDD · 12 mois",
+    period: "Sept. 2025 — Août 2026",
+    location: "Cotonou, Bénin",
+    description:
+      "Pilotage d’AXI’HOM (SaaS RH doté d’IA, plus de 100 tests, Trophées Republik RH 2026), direction du SI (parc, ERP Odoo, sécurité des données) et production d’indicateurs d’aide à la décision pour un investissement hôtelier.",
+    stack: ["Gouvernance SI", "ERP Odoo", "Sécurité", "AXI’HOM", "BI"],
+  },
+  {
+    id: "waouh-lnb",
+    type: "professional",
+    role: "Consultant en digitalisation RH",
+    company: "WAOUH MONDE SARL · Mission Loterie Nationale du Bénin (LNB)",
+    contract: "Mission · 4 mois",
+    period: "Janv. 2025 — Avr. 2025",
     location: "Bénin",
     description:
-      "Dématérialisation des e-services publics pour la GIZ, optimisation des processus RH de la LNB et conception de tableaux de bord décisionnels.",
-    stack: ["Power BI", "Digitalisation", "Analyse fonctionnelle", "SQL"],
+      "Diagnostic des processus RH, définition d’une feuille de route de digitalisation, paramétrage d’une application RH et formation des agents.",
+    stack: ["Diagnostic RH", "Digitalisation", "Application RH", "Formation"],
   },
+  {
+    id: "gdb-assistant",
+    type: "professional",
+    role: "Assistant technique en transformation numérique",
+    company: "GDB & Associés",
+    contract: "2 ans et 6 mois",
+    period: "Fév. 2023 — Août 2025",
+    location: "Cotonou, Bénin",
+    description:
+      "Pilotage de trois portefeuilles de projets IT jusqu’à leur mise en œuvre et reporting des délais et coûts à la direction.",
+    stack: ["Pilotage IT", "Transformation numérique", "Reporting"],
+  },
+];
+
+export const internships: Experience[] = [
+  {
+    id: "scai-internship",
+    type: "internship",
+    role: "Stagiaire en Intelligence Artificielle",
+    company: "Sorbonne Université — SCAI (Sorbonne Cluster for Artificial Intelligence)",
+    contract: "Stage · 6 mois",
+    period: "Avr. 2024 — Sept. 2024",
+    location: "Paris, France",
+    description:
+      "Développement de modèles de Machine Learning supervisé et non supervisé en Python, validés dans le cadre de la certification IA 360.",
+    stack: ["Python", "Machine Learning", "Apprentissage supervisé", "Apprentissage non supervisé"],
+  },
+];
+
+export const education: Education[] = [
+  {
+    id: "master-esiee",
+    degree: "Master 1 Expert en Ingénierie Informatique — parcours Big Data & Intelligence Artificielle",
+    institution: "ESIEE-IT",
+    period: "2026 — 2027 · En cours",
+    location: "Pontoise, France",
+    detail: "Formation supérieure en Big Data, intelligence artificielle et ingénierie informatique.",
+  },
+  {
+    id: "licence-ucao",
+    degree: "Licence en Génie Télécoms et TIC",
+    institution: "Université Catholique de l’Afrique de l’Ouest (UCAO), EGEI",
+    period: "2019 — 2022",
+    location: "Cotonou, Bénin",
+    detail: "Licence en Génie Télécoms et Technologies de l’Information et de la Communication.",
+  },
+];
+
+export const certifications: Certification[] = [
+  { id: "pmi-cpmai", name: "Introduction PMI-CPMAI (Certified Professional in Managing AI)", issuer: "Project Management Institute", date: "Juillet 2026" },
+  { id: "ibm-python-data-engineering", name: "Python Project for Data Engineering", issuer: "IBM / Coursera", date: "Juin 2026" },
+  { id: "ibm-data-analyst", name: "IBM Data Analyst — certificat professionnel (11 cours)", issuer: "IBM / Coursera", date: "Mai 2025" },
+  { id: "microsoft-business-analysis", name: "Business Analysis Fundamentals", issuer: "Microsoft", date: "Décembre 2024" },
+  { id: "sorbonne-ia-360", name: "Intelligence Artificielle 360", issuer: "Sorbonne Université", date: "Septembre 2024" },
+  { id: "openclassrooms-power-bi", name: "Réalisez des dashboards avec Power BI", issuer: "OpenClassrooms", date: "Mai 2024" },
+  { id: "isheero-data-analyst", name: "Data Analyst", issuer: "iSHEERO", date: "Juin 2023" },
 ];
 
 export const projects: Project[] = [

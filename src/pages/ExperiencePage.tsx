@@ -1,0 +1,154 @@
+import { useEffect, useState } from "react";
+import { Award, BookOpen, BriefcaseBusiness, GraduationCap, MapPin } from "lucide-react";
+import { motion } from "framer-motion";
+import ExperienceSection from "../components/ExperienceSection";
+import { certifications, education, internships } from "../data/fallbackData";
+
+const sectionTabs = [
+  { id: "professional", label: "Expériences" },
+  { id: "internships", label: "Stages" },
+  { id: "education", label: "Diplômes & formations" },
+  { id: "certifications", label: "Certifications" },
+];
+
+/** Presents the CV in four distinct sections: jobs, internship, education, and certifications. */
+function ExperiencePage() {
+  const [activeSection, setActiveSection] = useState("professional");
+
+  useEffect(() => {
+    const sections = sectionTabs
+      .map(({ id }) => document.getElementById(id))
+      .filter((section): section is HTMLElement => section !== null);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const activeEntry = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((first, second) => second.intersectionRatio - first.intersectionRatio)[0];
+        if (activeEntry) setActiveSection(activeEntry.target.id);
+      },
+      { rootMargin: "-20% 0px -65% 0px", threshold: [0, 0.1, 0.5] },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  function scrollToSection(id: string) {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setActiveSection(id);
+  }
+
+  return (
+    <>
+      <section className="bg-slate-50 px-6 py-16 dark:bg-slate-950 sm:px-8 sm:py-20">
+        <div className="mx-auto max-w-7xl">
+          <p className="text-sm font-bold uppercase tracking-[0.18em] text-blue-900 dark:text-blue-400">Parcours & qualifications</p>
+          <h1 className="mt-3 max-w-3xl text-4xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-5xl">Expériences, formations et expertises.</h1>
+          <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-600 dark:text-slate-400">Le détail de mon parcours professionnel et académique, présenté en quatre étapes distinctes.</p>
+        </div>
+      </section>
+
+      <nav className="sticky top-20 z-30 border-y border-slate-200 bg-white/95 px-4 py-3 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95" aria-label="Sections du parcours">
+        <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto">
+          {sectionTabs.map(({ id, label }) => (
+            <button
+              aria-current={activeSection === id ? "location" : undefined}
+              className={`shrink-0 rounded-lg px-4 py-2 text-sm font-semibold transition ${activeSection === id ? "bg-blue-900 text-white dark:bg-blue-600" : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-900"}`}
+              onClick={() => scrollToSection(id)}
+              key={id}
+              type="button"
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </nav>
+
+      <ExperienceSection />
+
+      <section className="scroll-mt-32 bg-white px-6 py-20 dark:bg-slate-950 sm:px-8" id="internships">
+        <div className="mx-auto max-w-5xl">
+          <div className="mb-10">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-blue-900 dark:text-blue-400">Section 2</p>
+            <h2 className="mt-3 flex items-center gap-3 text-3xl font-bold text-slate-900 dark:text-slate-100"><BriefcaseBusiness className="text-blue-900 dark:text-blue-400" />Stages</h2>
+          </div>
+          <div className="space-y-5">
+            {internships.map((entry) => (
+              <motion.article
+                className="rounded-2xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-8"
+                initial={{ opacity: 0, y: 12 }}
+                key={entry.id}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+              >
+                <p className="text-sm font-semibold text-blue-900 dark:text-blue-400">{entry.period} · {entry.contract}</p>
+                <h3 className="mt-2 text-xl font-bold text-slate-900 dark:text-slate-100">{entry.role}</h3>
+                <p className="mt-1 font-medium text-slate-700 dark:text-slate-300">{entry.company}</p>
+                <p className="mt-2 flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400"><MapPin size={15} />{entry.location}</p>
+                <p className="mt-4 leading-7 text-slate-600 dark:text-slate-400">{entry.description}</p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {entry.stack.map((item) => <span className="rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-medium text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200" key={item}>{item}</span>)}
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="scroll-mt-32 border-y border-slate-200 bg-slate-50 px-6 py-20 dark:border-slate-800 dark:bg-slate-900/30 sm:px-8" id="education">
+        <div className="mx-auto max-w-5xl">
+          <div className="mb-10">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-blue-900 dark:text-blue-400">Section 3</p>
+            <h2 className="mt-3 flex items-center gap-3 text-3xl font-bold text-slate-900 dark:text-slate-100"><GraduationCap className="text-blue-900 dark:text-blue-400" />Diplômes & formations</h2>
+          </div>
+          <div className="grid gap-5 md:grid-cols-2">
+            {education.map((item) => (
+              <motion.article
+                className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
+                initial={{ opacity: 0, y: 12 }}
+                key={item.id}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+              >
+                <p className="text-sm font-semibold text-blue-900 dark:text-blue-400">{item.period}</p>
+                <h3 className="mt-3 text-lg font-bold text-slate-900 dark:text-slate-100">{item.degree}</h3>
+                <p className="mt-2 font-medium text-slate-700 dark:text-slate-300">{item.institution}</p>
+                <p className="mt-2 flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400"><MapPin size={15} />{item.location}</p>
+                <p className="mt-4 leading-7 text-slate-600 dark:text-slate-400">{item.detail}</p>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="scroll-mt-32 bg-white px-6 py-20 dark:bg-slate-950 sm:px-8" id="certifications">
+        <div className="mx-auto max-w-5xl">
+          <div className="mb-10">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-blue-900 dark:text-blue-400">Section 4</p>
+            <h2 className="mt-3 flex items-center gap-3 text-3xl font-bold text-slate-900 dark:text-slate-100"><Award className="text-blue-900 dark:text-blue-400" />Certifications</h2>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {certifications.map((item) => (
+              <motion.article
+                className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+                initial={{ opacity: 0, y: 10 }}
+                key={item.id}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+              >
+                <BookOpen className="mt-1 shrink-0 text-blue-900 dark:text-blue-400" size={20} />
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-blue-900 dark:text-blue-400">{item.date}</p>
+                  <h3 className="mt-1 font-bold text-slate-900 dark:text-slate-100">{item.name}</h3>
+                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{item.issuer}</p>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export default ExperiencePage;

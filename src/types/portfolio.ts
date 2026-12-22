@@ -16,6 +16,7 @@ export interface Project {
 
 export interface Experience {
   id: string;
+  type: "professional" | "internship";
   role: string;
   company: string;
   contract: string;
@@ -24,6 +25,22 @@ export interface Experience {
   description: string;
   stack: string[];
   current?: boolean;
+}
+
+export interface Education {
+  id: string;
+  degree: string;
+  institution: string;
+  period: string;
+  location: string;
+  detail: string;
+}
+
+export interface Certification {
+  id: string;
+  name: string;
+  issuer: string;
+  date: string;
 }
 
 export interface Award {

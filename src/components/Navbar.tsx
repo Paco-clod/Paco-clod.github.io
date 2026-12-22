@@ -1,55 +1,64 @@
 import { useState } from "react";
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+import { Link, NavLink } from "react-router-dom";
 
 interface NavbarProps {
   isDark: boolean;
   onToggleTheme: () => void;
 }
 
-/** Navigation fixe et translucide, avec menu mobile, thème et accès Calendly. */
+/** Glass navigation shared by every route, with theme toggle and internal links. */
 function Navbar({ isDark, onToggleTheme }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const navLinks = [
-    { href: "#experience", label: "Expérience" },
-    { href: "#projets", label: "Projets" },
-    { href: "#distinctions", label: "Distinctions" },
-    { href: "#contact", label: "Contact" },
+  const links = [
+    { to: "/", label: "Accueil", end: true },
+    { to: "/experience", label: "Mon Parcours" },
+    { to: "/projets", label: "Projets" },
+    { to: "/distinctions", label: "Distinctions" },
+    { to: "/contact", label: "Contact" },
   ];
+  const navText = isDark ? "text-slate-300 hover:text-blue-400" : "text-slate-700 hover:text-blue-900";
+  const border = isDark ? "border-slate-800" : "border-slate-200";
+  const panel = isDark ? "bg-slate-950/90 text-slate-100" : "bg-white/90 text-slate-800";
+  const activeText = isDark ? "text-blue-400" : "text-blue-900";
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-slate-950/75 text-slate-100 shadow-lg shadow-slate-950/5 backdrop-blur-xl">
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
-        <a className="text-lg font-black tracking-tight" href="#accueil" onClick={() => setMenuOpen(false)}>
-          Pacôme<span className="text-cyan-400">.</span>
-        </a>
+    <header className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl ${border} ${panel} shadow-lg shadow-slate-950/5`}>
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
+        <Link className={`text-lg font-black tracking-tight ${isDark ? "text-slate-100" : "text-slate-900"}`} to="/" onClick={() => setMenuOpen(false)}>
+          Pacôme<span className={activeText}>.</span>
+        </Link>
         <nav className="hidden items-center gap-7 md:flex" aria-label="Navigation principale">
-          {navLinks.map((link) => (
-            <a className="text-sm font-medium text-slate-300 transition hover:text-cyan-300" href={link.href} key={link.href}>
+          {links.map((link) => (
+            <NavLink
+              className={({ isActive }) => `text-sm font-medium transition ${isActive ? activeText : navText}`}
+              end={link.end}
+              key={link.to}
+              to={link.to}
+            >
               {link.label}
-            </a>
+            </NavLink>
           ))}
         </nav>
         <div className="flex items-center gap-2 sm:gap-3">
           <button
             aria-label={isDark ? "Activer le thème clair" : "Activer le thème sombre"}
-            className="rounded-full border border-white/10 p-2.5 text-slate-300 transition hover:border-cyan-400/40 hover:text-cyan-300"
+            className={`rounded-full border p-2.5 transition ${border} ${navText}`}
             onClick={onToggleTheme}
             type="button"
           >
             {isDark ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          <a
-            className="hidden items-center gap-2 rounded-full bg-cyan-400 px-4 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-cyan-300 sm:inline-flex"
-            href="https://calendly.com/comepaco0"
-            rel="noreferrer"
-            target="_blank"
+          <Link
+            className={`hidden items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold transition sm:inline-flex ${isDark ? "bg-blue-600 text-white hover:bg-blue-500" : "bg-blue-900 text-white hover:bg-blue-800"}`}
+            to="/contact#calendly"
           >
             Prendre RDV <ArrowUpRight size={16} />
-          </a>
+          </Link>
           <button
             aria-expanded={menuOpen}
             aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
-            className="rounded-full border border-white/10 p-2.5 text-slate-200 md:hidden"
+            className={`rounded-full border p-2.5 md:hidden ${border} ${navText}`}
             onClick={() => setMenuOpen((open) => !open)}
             type="button"
           >
@@ -58,20 +67,25 @@ function Navbar({ isDark, onToggleTheme }: NavbarProps) {
         </div>
       </div>
       {menuOpen && (
-        <nav className="border-t border-white/10 bg-slate-950/95 px-6 py-4 backdrop-blur-xl md:hidden" aria-label="Navigation mobile">
-          {navLinks.map((link) => (
-            <a
-              className="block py-3 text-sm font-medium text-slate-300 transition hover:text-cyan-300"
-              href={link.href}
-              key={link.href}
+        <nav className={`border-t px-6 py-4 backdrop-blur-xl md:hidden ${border} ${panel}`} aria-label="Navigation mobile">
+          {links.map((link) => (
+            <NavLink
+              className={({ isActive }) => `block py-3 text-sm font-medium transition ${isActive ? activeText : navText}`}
+              end={link.end}
+              key={link.to}
               onClick={() => setMenuOpen(false)}
+              to={link.to}
             >
               {link.label}
-            </a>
+            </NavLink>
           ))}
-          <a className="mt-3 inline-flex items-center gap-2 rounded-full bg-cyan-400 px-4 py-2.5 text-sm font-bold text-slate-950" href="https://calendly.com/comepaco0" rel="noreferrer" target="_blank">
+          <Link
+            className={`mt-3 inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold text-white ${isDark ? "bg-blue-600" : "bg-blue-900"}`}
+            onClick={() => setMenuOpen(false)}
+            to="/contact#calendly"
+          >
             Prendre RDV <ArrowUpRight size={16} />
-          </a>
+          </Link>
         </nav>
       )}
     </header>
