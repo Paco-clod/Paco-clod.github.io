@@ -117,6 +117,3 @@ def run_seeding():
 if __name__ == "__main__":
     run_seeding()
 
-db.experiences.delete_many({})
-
-db.experiences.insert_many(experiences)

@@ -4,6 +4,7 @@ import AwardsPage from "./pages/AwardsPage";
 import ContactPage from "./pages/ContactPage";
 import ExperiencePage from "./pages/ExperiencePage";
 import HomePage from "./pages/HomePage";
+import NewsPage from "./pages/NewsPage";
 import ProjectsPage from "./pages/ProjectsPage";
 import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
@@ -34,6 +35,7 @@ function PortfolioApp() {
           <Route path="/experience" element={<ExperiencePage />} />
           <Route path="/projets" element={<ProjectsPage />} />
           <Route path="/distinctions" element={<AwardsPage />} />
+          <Route path="/news" element={<NewsPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

@@ -6,6 +6,7 @@ const navigation = [
   { to: "/experience", label: "Mon Parcours" },
   { to: "/projets", label: "Projets" },
   { to: "/distinctions", label: "Distinctions" },
+  { to: "/news", label: "News" },
   { to: "/contact", label: "Contact" },
 ];
 

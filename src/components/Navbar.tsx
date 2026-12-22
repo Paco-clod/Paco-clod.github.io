@@ -15,6 +15,7 @@ function Navbar({ isDark, onToggleTheme }: NavbarProps) {
     { to: "/experience", label: "Mon Parcours" },
     { to: "/projets", label: "Projets" },
     { to: "/distinctions", label: "Distinctions" },
+    { to: "/news", label: "News" },
     { to: "/contact", label: "Contact" },
   ];
   const navText = isDark ? "text-slate-300 hover:text-blue-400" : "text-slate-700 hover:text-blue-900";
