@@ -1,9 +1,11 @@
+import asyncio
 import os
 from fastapi import FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, EmailStr, Field
 from pymongo import MongoClient
 from dotenv import load_dotenv
+import requests
 
 # Chargement des variables d'environnement (.env)
 load_dotenv()
@@ -58,6 +60,42 @@ class ContactForm(BaseModel):
     message: str = Field(..., min_length=10, example="Bonjour Pacome, nous serions intenses par votre profil...")
 
 
+# --- NOTIFICATIONS PUSH (ntfy.sh) ---
+
+def send_push_notification(nom: str, email: str, telephone: str, sujet: str, message: str) -> None:
+    """
+    Envoie une notification push instantanee via ntfy.sh.
+    Ne fait rien si la variable d'environnement NTFY_TOPIC n'est pas definie.
+    """
+    # Recuperation du topic ntfy depuis les variables d'environnement
+    ntfy_topic = os.getenv("NTFY_TOPIC")
+    # Sortie silencieuse si aucun topic n'est configure
+    if not ntfy_topic:
+        return
+    # Construction de l'URL du topic ntfy.sh
+    ntfy_url = f"https://ntfy.sh/{ntfy_topic}"
+    # Corps du message en francais clair avec toutes les infos du formulaire
+    body = (
+        f"Nouveau message de contact sur le portfolio !\n\n"
+        f"Nom : {nom}\n"
+        f"E-mail : {email}\n"
+        f"Telephone : {telephone}\n"
+        f"Sujet : {sujet}\n\n"
+        f"Message :\n{message}"
+    )
+    # Envoi de la notification avec les en-tetes ntfy (titre, priorite, tags)
+    requests.post(
+        ntfy_url,
+        data=body,
+        headers={
+            "Title": f"Portfolio — {sujet}",
+            "Priority": "high",
+            "Tags": "bell,briefcase",
+        },
+        timeout=10,
+    )
+
+
 # --- ROUTES API ---
 
 @app.get("/")
@@ -80,6 +118,22 @@ async def create_contact_message(form_data: ContactForm):
 
         # Insertion dans la base
         result = messages_collection.insert_one(message_dict)
+
+        # Envoi de la notification push ntfy de facon non bloquante
+        # (asyncio.to_thread evite de ralentir la reponse API)
+        try:
+            # Appel de la notification dans un thread pour ne pas bloquer l'event loop
+            await asyncio.to_thread(
+                send_push_notification,
+                form_data.nom,
+                form_data.email,
+                form_data.telephone,
+                form_data.sujet,
+                form_data.message,
+            )
+        except Exception as push_error:
+            # Un echec reseau ntfy ne doit jamais faire echouer la reponse 201
+            print(f" [ntfy] Echec de l'envoi de la notification push : {push_error}")
 
         return {
             "status": "success",

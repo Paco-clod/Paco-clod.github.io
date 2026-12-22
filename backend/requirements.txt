@@ -4,3 +4,4 @@ gunicorn
 pymongo[srv]
 pydantic[email]
 python-dotenv
+requests
