@@ -27,7 +27,7 @@ function PortfolioApp() {
   }, [location.pathname, location.hash]);
 
   return (
-    <div className={isDark ? "dark min-h-screen bg-slate-950 text-slate-100" : "theme-light min-h-screen bg-white text-slate-900"}>
+    <div className={`overflow-x-hidden ${isDark ? "dark min-h-screen bg-slate-950 text-slate-100" : "theme-light min-h-screen bg-white text-slate-900"}`}>
       <Navbar isDark={isDark} onToggleTheme={() => setIsDark((current) => !current)} />
       <main className="min-h-[calc(100vh-80px)] pt-20">
         <Routes>

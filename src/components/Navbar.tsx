@@ -33,7 +33,7 @@ function Navbar({ isDark, onToggleTheme }: NavbarProps) {
     <header className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl ${border} ${panel} shadow-lg shadow-slate-950/5`}>
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
         <Link className={`text-lg font-black tracking-tight ${isDark ? "text-slate-100" : "text-slate-900"}`} to="/" onClick={() => setMenuOpen(false)}>
-          Pacôme<span className={activeText}>.</span>
+          SODAZINDJI<span className={activeText}>.</span>
         </Link>
         <nav className="hidden items-center gap-1 md:flex" aria-label="Navigation principale">
           {links.map((link) => (

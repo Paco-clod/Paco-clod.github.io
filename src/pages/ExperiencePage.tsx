@@ -49,11 +49,11 @@ function ExperiencePage() {
       </section>
 
       <nav className="sticky top-20 z-30 border-y border-slate-200 bg-white/95 px-4 py-3 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95" aria-label="Sections du parcours">
-        <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto">
+        <div className="mx-auto flex max-w-7xl flex-wrap gap-2 py-3">
           {sectionTabs.map(({ id, label }) => (
             <button
               aria-current={activeSection === id ? "location" : undefined}
-              className={`shrink-0 rounded-lg px-4 py-2 text-sm font-semibold transition ${activeSection === id ? "bg-blue-900 text-white dark:bg-blue-600" : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-900"}`}
+              className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${activeSection === id ? "border-blue-900 bg-blue-900 text-white dark:border-blue-600 dark:bg-blue-600" : "border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:text-blue-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-blue-700 dark:hover:text-blue-300"}`}
               onClick={() => scrollToSection(id)}
               key={id}
               type="button"
