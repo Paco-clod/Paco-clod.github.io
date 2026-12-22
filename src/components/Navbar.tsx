@@ -15,13 +15,19 @@ function Navbar({ isDark, onToggleTheme }: NavbarProps) {
     { to: "/experience", label: "Mon Parcours" },
     { to: "/projets", label: "Projets" },
     { to: "/distinctions", label: "Distinctions" },
-    { to: "/news", label: "News" },
     { to: "/contact", label: "Contact" },
+    { to: "/news", label: "News" },
   ];
   const navText = isDark ? "text-slate-300 hover:text-blue-400" : "text-slate-700 hover:text-blue-900";
   const border = isDark ? "border-slate-800" : "border-slate-200";
   const panel = isDark ? "bg-slate-950/90 text-slate-100" : "bg-white/90 text-slate-800";
   const activeText = isDark ? "text-blue-400" : "text-blue-900";
+  const linkClass = (isActive: boolean) =>
+    `rounded-lg px-3.5 py-2 text-sm font-medium transition ${
+      isActive
+        ? "bg-blue-50 font-semibold text-blue-900 dark:bg-blue-900/40 dark:text-blue-200"
+        : `${navText} hover:bg-slate-100 dark:hover:bg-slate-800`
+    }`;
 
   return (
     <header className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl ${border} ${panel} shadow-lg shadow-slate-950/5`}>
@@ -29,10 +35,10 @@ function Navbar({ isDark, onToggleTheme }: NavbarProps) {
         <Link className={`text-lg font-black tracking-tight ${isDark ? "text-slate-100" : "text-slate-900"}`} to="/" onClick={() => setMenuOpen(false)}>
           Pacôme<span className={activeText}>.</span>
         </Link>
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Navigation principale">
+        <nav className="hidden items-center gap-1 md:flex" aria-label="Navigation principale">
           {links.map((link) => (
             <NavLink
-              className={({ isActive }) => `text-sm font-medium transition ${isActive ? activeText : navText}`}
+              className={({ isActive }) => linkClass(isActive)}
               end={link.end}
               key={link.to}
               to={link.to}
@@ -71,7 +77,7 @@ function Navbar({ isDark, onToggleTheme }: NavbarProps) {
         <nav className={`border-t px-6 py-4 backdrop-blur-xl md:hidden ${border} ${panel}`} aria-label="Navigation mobile">
           {links.map((link) => (
             <NavLink
-              className={({ isActive }) => `block py-3 text-sm font-medium transition ${isActive ? activeText : navText}`}
+              className={({ isActive }) => `block ${linkClass(isActive)}`}
               end={link.end}
               key={link.to}
               onClick={() => setMenuOpen(false)}

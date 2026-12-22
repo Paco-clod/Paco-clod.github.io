@@ -6,8 +6,8 @@ const navigation = [
   { to: "/experience", label: "Mon Parcours" },
   { to: "/projets", label: "Projets" },
   { to: "/distinctions", label: "Distinctions" },
-  { to: "/news", label: "News" },
   { to: "/contact", label: "Contact" },
+  { to: "/news", label: "News" },
 ];
 
 /** Shared corporate footer with direct contact details and links on every route. */

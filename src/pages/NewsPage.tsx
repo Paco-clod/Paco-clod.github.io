@@ -32,6 +32,16 @@ const FEEDS: FeedConfig[] = [
     rssUrl: "https://www.actuia.com/feed/",
   },
   {
+    category: "ai",
+    source: "Blog du Modérateur",
+    rssUrl: "https://www.blogdumoderateur.com/ia/feed/",
+  },
+  {
+    category: "ai",
+    source: "Le Monde Informatique",
+    rssUrl: "https://www.lemondeinformatique.fr/flux-rss/thematique/big-data/rss.xml",
+  },
+  {
     category: "cyber",
     source: "The Hacker News",
     rssUrl: "https://feeds.feedburner.com/TheHackersNews",
@@ -40,6 +50,50 @@ const FEEDS: FeedConfig[] = [
     category: "tech",
     source: "The Verge",
     rssUrl: "https://www.theverge.com/rss/index.xml",
+  },
+];
+
+interface ResourceLink {
+  label: string;
+  url: string;
+}
+
+interface ResourceGroup {
+  title: string;
+  icon: typeof Rss;
+  links: ResourceLink[];
+}
+
+const RESOURCE_GROUPS: ResourceGroup[] = [
+  {
+    title: "Newsletters",
+    icon: Rss,
+    links: [
+      { label: "TLDR AI", url: "https://tldr.tech/ai" },
+      { label: "TLDR Data", url: "https://tldr.tech/data" },
+      { label: "The Batch", url: "https://www.deeplearning.ai/the-batch/" },
+      { label: "Ahead of AI", url: "https://magazine.sebastianraschka.com/" },
+    ],
+  },
+  {
+    title: "Recherche & Code",
+    icon: Rss,
+    links: [
+      { label: "Hugging Face Daily Papers", url: "https://huggingface.co/papers" },
+      { label: "Papers with Code", url: "https://paperswithcode.com/" },
+      { label: "GitHub Trending Python", url: "https://github.com/trending/python" },
+    ],
+  },
+  {
+    title: "Ingénierie & MLOps",
+    icon: Rss,
+    links: [
+      { label: "Databricks Blog", url: "https://www.databricks.com/blog" },
+      { label: "Snowflake Engineering", url: "https://www.snowflake.com/en/engineering-blog/" },
+      { label: "Netflix TechBlog", url: "https://netflixtechblog.com/" },
+      { label: "Uber Engineering", url: "https://www.uber.com/blog/engineering/" },
+      { label: "MLOps Community", url: "https://mlops.community/" },
+    ],
   },
 ];
 
@@ -300,6 +354,45 @@ function NewsPage() {
               ))}
             </div>
           )}
+        </div>
+      </section>
+
+      <section className="border-t border-slate-200 bg-slate-50 px-6 py-14 dark:border-slate-800 dark:bg-slate-950 sm:px-8">
+        <div className="mx-auto max-w-7xl">
+          <p className="text-sm font-bold uppercase tracking-[0.18em] text-blue-900 dark:text-blue-400">Pour aller plus loin</p>
+          <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
+            Ressources &amp; Veille DataOps / MLOps
+          </h2>
+          <p className="mt-3 max-w-2xl text-slate-600 dark:text-slate-400">
+            Sélection de références pour suivre l&apos;actualité de la data et de l&apos;IA au quotidien.
+          </p>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {RESOURCE_GROUPS.map((group) => (
+              <div
+                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+                key={group.title}
+              >
+                <h3 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-slate-900 dark:text-slate-100">
+                  <group.icon className="text-blue-900 dark:text-blue-400" size={16} />
+                  {group.title}
+                </h3>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {group.links.map((link) => (
+                    <li key={link.url}>
+                      <a
+                        className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-sm font-semibold text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-900 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300 dark:hover:border-blue-700 dark:hover:bg-blue-950/50 dark:hover:text-blue-200"
+                        href={link.url}
+                        rel="noopener noreferrer"
+                        target="_blank"
+                      >
+                        {link.label} <ArrowUpRight size={13} />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     </>
