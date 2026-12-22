@@ -136,3 +136,4 @@ async def get_interventions():
         return {"status": "success", "data": interventions}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+

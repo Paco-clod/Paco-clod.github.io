@@ -38,6 +38,33 @@ experiences = [
         "lieu": "Cergy-Pontoise, France (Hybride)",
         "description": "Conception et développement d'un moteur d'analyse de besoins en langage naturel (AI Intake) et de Smart Matching entre voyageurs et professionnels de santé.",
         "stack": ["Python", "FastAPI", "NLP", "MLOps", "Smart Matching"]
+    },
+    {
+        "poste": "Ingénieur IA & MLOps",
+        "entreprise": "Mybakup (Partenariat ESIEE-IT)",
+        "type_contrat": "CDD / Mission Entreprise",
+        "periode": "Octobre 2026 - Aujourd'hui",
+        "lieu": "Cergy-Pontoise, France (Hybride)",
+        "description": "Conception et développement d'un moteur d'analyse de besoins en langage naturel (AI Intake) et de Smart Matching entre voyageurs et professionnels de santé.",
+        "stack": ["Python", "FastAPI", "NLP", "MLOps", "Smart Matching"]
+    },
+    {
+        "poste": "Responsable Système d'Information",
+        "entreprise": "GDB & ASSOCIÉS",
+        "type_contrat": "CDD",
+        "periode": "Septembre 2025 - Août 2026",
+        "lieu": "Cotonou, Bénin",
+        "description": "Alignement de la stratégie SI avec la vision globale du cabinet, modernisation de l'infrastructure logicielle et matérielle pour 100 % des collaborateurs.",
+        "stack": ["Gouvernance SI", "Gestion de projet IT", "Infrastructure"]
+    },
+    {
+        "poste": "Consultant Digitalisation & Data Analyst",
+        "entreprise": "GIZ / LNB / K-POLYGONE",
+        "type_contrat": "Missions de Conseil",
+        "periode": "2023 - 2025",
+        "lieu": "Bénin",
+        "description": "Dématérialisation des e-services publics (GIZ), refonte des processus RH (LNB) et modélisation décisionnelle Power BI (K-POLYGONE).",
+        "stack": ["Power BI", "Digitalisation", "Analyse Fonctionnelle", "SQL"]
     }
 ]
 
@@ -89,3 +116,7 @@ def run_seeding():
 
 if __name__ == "__main__":
     run_seeding()
+
+db.experiences.delete_many({})
+
+db.experiences.insert_many(experiences)
