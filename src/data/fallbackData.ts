@@ -179,7 +179,7 @@ export const awards: Award[] = [
   },
   {
     id: "ersuma-ohada",
-    title: "Panéliste & communicateur",
+    title: "Panéliste & Communicateur",
     organization: "ERSUMA · OHADA",
     year: "2025–2026",
     description:
