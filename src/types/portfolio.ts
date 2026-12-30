@@ -41,6 +41,7 @@ export interface Certification {
   name: string;
   issuer: string;
   date: string;
+  certificateUrl?: string;
 }
 
 export interface Award {

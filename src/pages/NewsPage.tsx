@@ -11,7 +11,7 @@ interface NewsArticle {
   category: CategoryKey;
 }
 
-type CategoryKey = "ai" | "cyber" | "tech";
+type CategoryKey = "ai" | "cyber" | "tech" | "finance";
 type FilterKey = "all" | CategoryKey;
 
 interface FeedConfig {
@@ -50,6 +50,21 @@ const FEEDS: FeedConfig[] = [
     category: "tech",
     source: "The Verge",
     rssUrl: "https://www.theverge.com/rss/index.xml",
+  },
+  {
+    category: "finance",
+    source: "CoinDesk",
+    rssUrl: "https://www.coindesk.com/arc/outboundfeeds/rss/",
+  },
+  {
+    category: "finance",
+    source: "Cointelegraph",
+    rssUrl: "https://cointelegraph.com/rss",
+  },
+  {
+    category: "finance",
+    source: "CNBC Markets",
+    rssUrl: "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
   },
 ];
 
@@ -95,6 +110,16 @@ const RESOURCE_GROUPS: ResourceGroup[] = [
       { label: "MLOps Community", url: "https://mlops.community/" },
     ],
   },
+  {
+    title: "Blockchain, Trading & Finance",
+    icon: Rss,
+    links: [
+      { label: "CoinDesk", url: "https://www.coindesk.com/" },
+      { label: "Cointelegraph", url: "https://cointelegraph.com/" },
+      { label: "TradingView News", url: "https://www.tradingview.com/news/" },
+      { label: "ZoneBourse", url: "https://www.zonebourse.com/actualite-bourse/" },
+    ],
+  },
 ];
 
 const FILTERS: { key: FilterKey; label: string }[] = [
@@ -102,18 +127,21 @@ const FILTERS: { key: FilterKey; label: string }[] = [
   { key: "ai", label: "IA & Big Data" },
   { key: "cyber", label: "Cybersécurité" },
   { key: "tech", label: "Technologie" },
+  { key: "finance", label: "Blockchain & Finance" },
 ];
 
 const CATEGORY_LABELS: Record<CategoryKey, string> = {
   ai: "IA & Big Data",
   cyber: "Cybersécurité",
   tech: "Technologie",
+  finance: "Blockchain & Finance",
 };
 
 const CATEGORY_STYLES: Record<CategoryKey, string> = {
   ai: "bg-blue-50 text-blue-900 ring-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:ring-blue-800",
   cyber: "bg-slate-100 text-slate-700 ring-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700",
   tech: "bg-indigo-50 text-indigo-900 ring-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:ring-indigo-800",
+  finance: "bg-amber-50 text-amber-800 ring-amber-200 dark:bg-amber-900/30 dark:text-amber-300 dark:ring-amber-800",
 };
 
 const dateFormatter = new Intl.DateTimeFormat("fr-FR", {
@@ -275,7 +303,7 @@ function NewsPage() {
         <div className="mx-auto max-w-7xl">
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-blue-900 dark:text-blue-400">Veille technologique</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-5xl">
-            Actualités IA, Big Data, Cybersécurité &amp; Tech.
+            Actualités IA, Big Data, Cybersécurité, Tech &amp; Finance.
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-600 dark:text-slate-400">
             Flux d&apos;actualités agrégés en temps réel depuis des sources spécialisées (aucune donnée stockée).
@@ -366,7 +394,7 @@ function NewsPage() {
           <p className="mt-3 max-w-2xl text-slate-600 dark:text-slate-400">
             Sélection de références pour suivre l&apos;actualité de la data et de l&apos;IA au quotidien.
           </p>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
             {RESOURCE_GROUPS.map((group) => (
               <div
                 className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"

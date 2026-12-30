@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Award, BookOpen, BriefcaseBusiness, GraduationCap, MapPin } from "lucide-react";
+import { Award, BookOpen, BriefcaseBusiness, Download, ExternalLink, GraduationCap, MapPin } from "lucide-react";
 import { motion } from "framer-motion";
 import ExperienceSection from "../components/ExperienceSection";
 import { certifications, education, internships } from "../data/fallbackData";
@@ -128,22 +128,45 @@ function ExperiencePage() {
             <h2 className="mt-3 flex items-center gap-3 text-3xl font-bold text-slate-900 dark:text-slate-100"><Award className="text-blue-900 dark:text-blue-400" />Certifications</h2>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            {certifications.map((item) => (
-              <motion.article
-                className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
-                initial={{ opacity: 0, y: 10 }}
-                key={item.id}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-              >
-                <BookOpen className="mt-1 shrink-0 text-blue-900 dark:text-blue-400" size={20} />
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-blue-900 dark:text-blue-400">{item.date}</p>
-                  <h3 className="mt-1 font-bold text-slate-900 dark:text-slate-100">{item.name}</h3>
-                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{item.issuer}</p>
-                </div>
-              </motion.article>
-            ))}
+            {certifications.map((item) => {
+              const certificateUrl = item.certificateUrl ? encodeURI(item.certificateUrl) : undefined;
+
+              return (
+                <motion.article
+                  className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+                  initial={{ opacity: 0, y: 10 }}
+                  key={item.id}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                >
+                  <BookOpen className="mt-1 shrink-0 text-blue-900 dark:text-blue-400" size={20} />
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-blue-900 dark:text-blue-400">{item.date}</p>
+                    <h3 className="mt-1 font-bold text-slate-900 dark:text-slate-100">{item.name}</h3>
+                    <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{item.issuer}</p>
+                    {certificateUrl && (
+                      <div className="mt-5 flex flex-wrap gap-2">
+                        <a
+                          className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-900 px-3 py-2 text-sm font-semibold text-white transition hover:bg-blue-800 dark:bg-blue-700 dark:hover:bg-blue-600"
+                          href={certificateUrl}
+                          rel="noopener noreferrer"
+                          target="_blank"
+                        >
+                          <ExternalLink size={16} /> Voir
+                        </a>
+                        <a
+                          className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                          download
+                          href={certificateUrl}
+                        >
+                          <Download size={16} /> Télécharger
+                        </a>
+                      </div>
+                    )}
+                  </div>
+                </motion.article>
+              );
+            })}
           </div>
         </div>
       </section>

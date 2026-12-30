@@ -99,13 +99,13 @@ export const education: Education[] = [
 ];
 
 export const certifications: Certification[] = [
-  { id: "pmi-cpmai", name: "Introduction PMI-CPMAI (Certified Professional in Managing AI)", issuer: "Project Management Institute", date: "Juillet 2026" },
-  { id: "ibm-python-data-engineering", name: "Python Project for Data Engineering", issuer: "IBM / Coursera", date: "Juin 2026" },
-  { id: "ibm-data-analyst", name: "IBM Data Analyst — certificat professionnel (11 cours)", issuer: "IBM / Coursera", date: "Mai 2025" },
-  { id: "microsoft-business-analysis", name: "Business Analysis Fundamentals", issuer: "Microsoft", date: "Décembre 2024" },
-  { id: "sorbonne-ia-360", name: "Intelligence Artificielle 360", issuer: "Sorbonne Université", date: "Septembre 2024" },
-  { id: "openclassrooms-power-bi", name: "Réalisez des dashboards avec Power BI", issuer: "OpenClassrooms", date: "Mai 2024" },
-  { id: "isheero-data-analyst", name: "Data Analyst", issuer: "iSHEERO", date: "Juin 2023" },
+  { id: "pmi-cpmai", name: "Introduction PMI-CPMAI (Certified Professional in Managing AI)", issuer: "Project Management Institute", date: "Juillet 2026", certificateUrl: "/assets/CERTIFICATE INTRO CPMAI.pdf" },
+  { id: "ibm-python-data-engineering", name: "Python Project for Data Engineering", issuer: "IBM / Coursera", date: "Juin 2026", certificateUrl: "/assets/Coursera RB8AOUJPCYXC.pdf" },
+  { id: "ibm-data-analyst", name: "IBM Data Analyst — certificat professionnel (11 cours)", issuer: "IBM / Coursera", date: "Mai 2025", certificateUrl: "/assets/IBM_Coursera YN0I27FB6GGB.pdf" },
+  { id: "microsoft-business-analysis", name: "Business Analysis Fundamentals", issuer: "Microsoft", date: "Décembre 2024", certificateUrl: "/assets/Coursera 1E39Y4Y37CZK.pdf" },
+  { id: "sorbonne-ia-360", name: "Intelligence Artificielle 360", issuer: "Sorbonne Université", date: "Septembre 2024", certificateUrl: "/assets/Certificat IA Sorbone Université et ADSC.pdf" },
+  { id: "openclassrooms-power-bi", name: "Réalisez des dashboards avec Power BI", issuer: "OpenClassrooms", date: "Mai 2024", certificateUrl: "/assets/Certificat_Data_BI_BA_SODAZINDJI_Pacôme.pdf" },
+  { id: "isheero-data-analyst", name: "Data Analyst", issuer: "iSHEERO", date: "Juin 2023", certificateUrl: "/assets/50 ATUT 2023 Data Analyst.pdf" },
 ];
 
 export const projects: Project[] = [
