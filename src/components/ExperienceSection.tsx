@@ -42,6 +42,20 @@ function ExperienceSection() {
                 <div className="mt-4 flex flex-wrap gap-2">
                   {experience.stack.map((skill) => <span className="rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-medium text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200" key={skill}>{skill}</span>)}
                 </div>
+                {experience.missions && experience.missions.length > 0 && (
+                  <div className="mt-6 border-t border-slate-200 pt-5 dark:border-slate-700">
+                    <h4 className="text-sm font-bold uppercase tracking-wide text-slate-800 dark:text-slate-200">Missions et réalisations</h4>
+                    <div className="mt-3 grid gap-3 md:grid-cols-2">
+                      {experience.missions.map((mission) => (
+                        <article className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-950/60" key={mission.title}>
+                          <h5 className="font-semibold text-slate-900 dark:text-slate-100">{mission.title}</h5>
+                          {mission.context && <p className="mt-1 text-xs font-semibold text-blue-900 dark:text-blue-400">{mission.context}</p>}
+                          <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">{mission.description}</p>
+                        </article>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
               </motion.article>
             );

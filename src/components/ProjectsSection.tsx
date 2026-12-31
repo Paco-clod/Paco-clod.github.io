@@ -78,7 +78,11 @@ function ProjectsSection() {
   const allProjects = useMemo(() => {
     const unique = new Map<string, Project>();
     for (const project of [...fallbackProjects, ...repositories]) {
-      unique.set(project.name.toLocaleLowerCase("fr"), project);
+      const key = project.name.toLocaleLowerCase("fr");
+      const existing = unique.get(key);
+      unique.set(key, existing
+        ? { ...project, ...existing, githubUrl: existing.githubUrl ?? project.githubUrl, links: existing.links ?? project.links }
+        : project);
     }
     return [...unique.values()];
   }, [repositories]);
@@ -133,6 +137,21 @@ function ProjectsSection() {
                 <h3 className="mt-5 text-xl font-bold text-slate-900 dark:text-slate-100">{project.name}</h3>
                 <p className="mt-3 flex-1 leading-7 text-slate-600 dark:text-slate-400">{project.description}</p>
                 <p className="mt-4 border-l-2 border-blue-900 pl-3 text-sm leading-6 text-slate-700 dark:border-blue-500 dark:text-slate-300">{project.impact}</p>
+                {project.links && project.links.length > 0 && (
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {project.links.map((link) => (
+                      <a
+                        className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-blue-900 transition hover:border-blue-300 hover:bg-blue-50 dark:border-slate-700 dark:text-blue-300 dark:hover:border-blue-700 dark:hover:bg-blue-950/40"
+                        href={link.href}
+                        key={link.href}
+                        rel="noopener noreferrer"
+                        target="_blank"
+                      >
+                        {link.label} <ArrowUpRight size={14} />
+                      </a>
+                    ))}
+                  </div>
+                )}
                 <div className="mt-5 flex flex-wrap gap-2">
                   {project.stack.map((technology) => <span className="rounded-md border border-slate-200 bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200" key={technology}>{technology}</span>)}
                 </div>

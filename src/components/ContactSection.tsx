@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
-import { CheckCircle2, LoaderCircle, Mail, MapPin, Phone, Send } from "lucide-react";
+import { CheckCircle2, ExternalLink, LoaderCircle, Mail, MapPin, Phone, Send } from "lucide-react";
 import { motion } from "framer-motion";
+import { profile } from "../data/fallbackData";
 import type { ContactPayload } from "../types/portfolio";
 import WhatsAppIcon from "./WhatsAppIcon";
 
@@ -100,19 +101,29 @@ function ContactSection() {
           </section>
         </div>
 
-        <div className="mt-8 grid gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-900 sm:grid-cols-2 lg:grid-cols-4 lg:items-center lg:p-6">
-          <a className="flex items-center gap-3 text-sm font-medium text-slate-700 transition hover:text-blue-900 dark:text-slate-300 dark:hover:text-blue-400" href="mailto:comepaco0@gmail.com">
+        <div className="mt-8 grid gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-900 sm:grid-cols-2 lg:grid-cols-3 lg:items-center lg:p-6">
+          <a className="flex min-w-0 items-center gap-3 text-sm font-medium text-slate-700 transition hover:text-blue-900 dark:text-slate-300 dark:hover:text-blue-400" href={profile.email.href}>
             <Mail className="shrink-0 text-blue-900 dark:text-blue-400" size={19} />
-            <span className="break-all">comepaco0@gmail.com</span>
+            <span className="break-all">{profile.email.value}</span>
           </a>
-          <a className="flex items-center gap-3 text-sm font-medium text-slate-700 transition hover:text-blue-900 dark:text-slate-300 dark:hover:text-blue-400" href="tel:+33605837368">
-            <Phone className="shrink-0 text-blue-900 dark:text-blue-400" size={19} />
-            <span>+33 6 05 83 73 68</span>
-          </a>
+          {profile.phones.map((phone) => (
+            <a className="flex items-center gap-3 text-sm font-medium text-slate-700 transition hover:text-blue-900 dark:text-slate-300 dark:hover:text-blue-400" href={phone.href} key={phone.href}>
+              <Phone className="shrink-0 text-blue-900 dark:text-blue-400" size={19} />
+              <span>{phone.value}</span>
+            </a>
+          ))}
           <p className="flex items-start gap-3 text-sm font-medium text-slate-700 dark:text-slate-300">
             <MapPin className="mt-0.5 shrink-0 text-blue-900 dark:text-blue-400" size={19} />
-            <span>153 Avenue de Flandre, 75019 Paris, France</span>
+            <span>{profile.location}</span>
           </p>
+          <a className="flex items-center gap-3 text-sm font-medium text-slate-700 transition hover:text-blue-900 dark:text-slate-300 dark:hover:text-blue-400" href={profile.linkedin.href} rel="noopener noreferrer" target="_blank">
+            <ExternalLink className="shrink-0 text-blue-900 dark:text-blue-400" size={19} />
+            <span>{profile.linkedin.value}</span>
+          </a>
+          <a className="flex items-center gap-3 text-sm font-medium text-slate-700 transition hover:text-blue-900 dark:text-slate-300 dark:hover:text-blue-400" href={profile.github.href} rel="noopener noreferrer" target="_blank">
+            <ExternalLink className="shrink-0 text-blue-900 dark:text-blue-400" size={19} />
+            <span>{profile.github.value}</span>
+          </a>
           <a className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#25D366] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#1ebe57]" href={whatsappUrl} rel="noreferrer" target="_blank">
             <WhatsAppIcon size={20} />WhatsApp direct
           </a>
