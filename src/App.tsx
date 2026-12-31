@@ -7,6 +7,7 @@ import HomePage from "./pages/HomePage";
 import NewsPage from "./pages/NewsPage";
 import ProjectsPage from "./pages/ProjectsPage";
 import Footer from "./components/Footer";
+import KemyAssistant from "./components/KemyAssistant";
 import Navbar from "./components/Navbar";
 
 /** Provides multi-page hash routing and shared theme/navigation for GitHub Pages. */
@@ -41,6 +42,7 @@ function PortfolioApp() {
         </Routes>
       </main>
       <Footer />
+      <KemyAssistant />
     </div>
   );
 }
