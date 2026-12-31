@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Award, BookOpen, BriefcaseBusiness, Download, ExternalLink, GraduationCap, MapPin } from "lucide-react";
+import { Award, BriefcaseBusiness, Download, ExternalLink, GraduationCap, MapPin } from "lucide-react";
 import { motion } from "framer-motion";
 import ExperienceSection from "../components/ExperienceSection";
 import { certifications, education, internships } from "../data/fallbackData";
@@ -10,6 +10,31 @@ const sectionTabs = [
   { id: "education", label: "Diplômes & formations" },
   { id: "certifications", label: "Certifications" },
 ];
+
+function getInstitutionMark(issuer: string) {
+  const normalizedIssuer = issuer.toLowerCase();
+
+  if (normalizedIssuer.includes("sorbonne")) return { label: "SU", color: "text-blue-900" };
+  if (normalizedIssuer.includes("ibm")) return { label: "IBM", color: "text-[#0F62FE]" };
+  if (normalizedIssuer.includes("project management institute") || normalizedIssuer.includes("pmi")) {
+    return { label: "PMI", color: "text-blue-900" };
+  }
+  if (normalizedIssuer.includes("microsoft")) return { label: "MS", color: "text-slate-800" };
+  if (normalizedIssuer.includes("google")) return { label: "G", color: "text-[#4285F4]" };
+  if (normalizedIssuer.includes("coursera")) return { label: "Co", color: "text-blue-700" };
+  if (normalizedIssuer.includes("udemy")) return { label: "U", color: "text-[#A435F0]" };
+  if (normalizedIssuer.includes("openclassrooms")) return { label: "OC", color: "text-orange-600" };
+  if (normalizedIssuer.includes("isheero")) return { label: "iS", color: "text-emerald-700" };
+
+  const label = issuer
+    .split(/[\s/]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("")
+    .toUpperCase();
+  return { label: label || "?", color: "text-slate-700 dark:text-slate-200" };
+}
 
 /** Presents the CV in four distinct sections: jobs, internship, education, and certifications. */
 function ExperiencePage() {
@@ -130,6 +155,7 @@ function ExperiencePage() {
           <div className="grid gap-4 sm:grid-cols-2">
             {certifications.map((item) => {
               const certificateUrl = item.certificateUrl ? encodeURI(item.certificateUrl) : undefined;
+              const institutionMark = getInstitutionMark(item.issuer);
 
               return (
                 <motion.article
@@ -139,7 +165,13 @@ function ExperiencePage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                 >
-                  <BookOpen className="mt-1 shrink-0 text-blue-900 dark:text-blue-400" size={20} />
+                  <span
+                    aria-label={`${item.issuer} — monogramme`}
+                    className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white p-1.5 dark:border-slate-700"
+                    role="img"
+                  >
+                    <span className={`text-xs font-black tracking-tight ${institutionMark.color}`}>{institutionMark.label}</span>
+                  </span>
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-semibold uppercase tracking-wide text-blue-900 dark:text-blue-400">{item.date}</p>
                     <h3 className="mt-1 font-bold text-slate-900 dark:text-slate-100">{item.name}</h3>

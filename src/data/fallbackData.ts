@@ -69,7 +69,7 @@ export const internships: Experience[] = [
     id: "scai-internship",
     type: "internship",
     role: "Stagiaire en Intelligence Artificielle",
-    company: "Sorbonne Université — SCAI (Sorbonne Cluster for Artificial Intelligence)",
+    company: "Sorbonne Université — SCAI (Sorbonne Center for Artificial Intelligence)",
     contract: "Stage · 6 mois",
     period: "Avr. 2024 — Sept. 2024",
     location: "Paris, France",

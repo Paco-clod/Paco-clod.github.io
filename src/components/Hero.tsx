@@ -24,16 +24,16 @@ function Hero() {
           </h1>
           <p className="mt-5 text-lg font-semibold text-slate-800 dark:text-slate-200">Pacôme Donan SODAZINDJI</p>
           <p className="mt-5 max-w-full break-words text-base leading-8 text-slate-600 dark:text-slate-400 sm:text-lg">
-            Je conçois des solutions Data et IA qui transforment des enjeux métier en résultats concrets. De l’AI Intake et du Smart Matching à la gouvernance des systèmes d’information, je relie ingénierie, produit et impact.
+            Je conçois des pipelines Data, des architectures d’IA générative et des systèmes MLOps pensés pour la production. De l’ingénierie des données à la gouvernance des SI, je transforme des problèmes complexes en solutions fiables, mesurables et prêtes à passer à l’échelle.
           </p>
-          <div className="mt-9 flex w-full flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
-            <a className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#25D366] px-5 py-3 font-bold text-white transition hover:bg-[#1ebe57] sm:w-auto" href="https://wa.me/33605837368?text=Bonjour%20Pac%C3%B4me%2C%20je%20vous%20contacte%20depuis%20votre%20portfolio%20concernant%20une%20opportunit%C3%A9%20(projet%2C%20stage%20ou%20alternance)." rel="noreferrer" target="_blank">
+          <div className="mt-9 flex flex-col sm:flex-row sm:flex-nowrap items-stretch sm:items-center gap-2.5 lg:gap-3 w-full">
+            <a className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#25D366] px-4 lg:px-5 py-2.5 text-sm whitespace-nowrap font-bold text-white transition hover:bg-[#1ebe57] sm:w-auto" href="https://wa.me/33605837368?text=Bonjour%20Pac%C3%B4me%2C%20je%20vous%20contacte%20depuis%20votre%20portfolio%20concernant%20une%20opportunit%C3%A9%20(projet%2C%20stage%20ou%20alternance)." rel="noreferrer" target="_blank">
               <WhatsAppIcon size={19} /> Contacter sur WhatsApp
             </a>
-            <a className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-900 px-5 py-3 font-bold text-white transition hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 sm:w-auto" href="/assets/CV_Pacome_Donan_SODAZINDJI_Stage&Alternance.pdf" download>
+            <a className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-900 px-4 lg:px-5 py-2.5 text-sm whitespace-nowrap font-bold text-white transition hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 sm:w-auto" href="/assets/CV_Pacome_Donan_SODAZINDJI_Stage&Alternance.pdf" download>
               Télécharger mon CV <Download size={17} />
             </a>
-            <a className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-300 px-5 py-3 font-semibold text-slate-800 transition hover:border-blue-700 hover:text-blue-900 dark:border-slate-700 dark:text-slate-200 dark:hover:border-blue-400 dark:hover:text-blue-400 sm:w-auto" href="https://mail.google.com/mail/?view=cm&to=comepaco0@gmail.com&su=Proposition%20de%20stage%2C%20alternance%20ou%20projet&body=Bonjour%20Pac%C3%B4me%2C%0A%0AJe%20vous%20contacte%20depuis%20votre%20portfolio.">
+            <a className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-300 px-4 lg:px-5 py-2.5 text-sm whitespace-nowrap font-semibold text-slate-800 transition hover:border-blue-700 hover:text-blue-900 dark:border-slate-700 dark:text-slate-200 dark:hover:border-blue-400 dark:hover:text-blue-400 sm:w-auto" href="https://mail.google.com/mail/?view=cm&to=comepaco0@gmail.com&su=Proposition%20de%20stage%2C%20alternance%20ou%20projet&body=Bonjour%20Pac%C3%B4me%2C%0A%0AJe%20vous%20contacte%20depuis%20votre%20portfolio.">
               <Mail size={17} /> Envoyer un e-mail
             </a>
           </div>
